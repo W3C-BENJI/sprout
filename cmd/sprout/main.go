@@ -6,8 +6,8 @@ import (
 	"os"
 	"os/exec"
 
-	"github.com/W3C-BENJI/pop/internal/git"
-	"github.com/W3C-BENJI/pop/internal/ui"
+	"github.com/W3C-BENJI/sprout/internal/git"
+	"github.com/W3C-BENJI/sprout/internal/ui"
 )
 
 const version = "0.1.0"
@@ -51,11 +51,11 @@ func main() {
 	case "uncommit":
 		cmdUncommit(args[1:])
 	case "version", "--version", "-v":
-		fmt.Printf("pop %s\n", version)
+		fmt.Printf("sprout %s\n", version)
 	case "help", "--help", "-h":
 		printHelp()
 	default:
-		fmt.Fprintf(os.Stderr, "%s unknown command %q\n\n", ui.Red("pop:"), args[0])
+		fmt.Fprintf(os.Stderr, "%s unknown command %q\n\n", ui.Red("sprout:"), args[0])
 		printHelp()
 		os.Exit(1)
 	}
@@ -79,7 +79,7 @@ func openRepo() *git.Repo {
 }
 
 func fail(err error) {
-	fmt.Fprintf(os.Stderr, "%s %v\n", ui.Red("pop:"), err)
+	fmt.Fprintf(os.Stderr, "%s %v\n", ui.Red("sprout:"), err)
 	os.Exit(1)
 }
 
@@ -92,7 +92,7 @@ func runDefault() {
 }
 
 func cmdStatus(args []string) {
-	fs := newFlagSet("status", "usage: pop status")
+	fs := newFlagSet("status", "usage: sprout status")
 	fs.Parse(args)
 
 	status, err := openRepo().Status()
@@ -103,7 +103,7 @@ func cmdStatus(args []string) {
 }
 
 func cmdStage(args []string) {
-	fs := newFlagSet("stage", "usage: pop stage [-a] [path...]")
+	fs := newFlagSet("stage", "usage: sprout stage [-a] [path...]")
 	all := fs.Bool("a", false, "stage all changes")
 	fs.Parse(args)
 
@@ -117,7 +117,7 @@ func cmdStage(args []string) {
 }
 
 func cmdUnstage(args []string) {
-	fs := newFlagSet("unstage", "usage: pop unstage [-a] [path...]")
+	fs := newFlagSet("unstage", "usage: sprout unstage [-a] [path...]")
 	all := fs.Bool("a", false, "unstage everything")
 	fs.Parse(args)
 
@@ -131,7 +131,7 @@ func cmdUnstage(args []string) {
 }
 
 func cmdCommit(args []string) {
-	fs := newFlagSet("commit", "usage: pop commit -m <message> [--amend]")
+	fs := newFlagSet("commit", "usage: sprout commit -m <message> [--amend]")
 	message := fs.String("m", "", "commit message")
 	amend := fs.Bool("amend", false, "amend the previous commit")
 	fs.Parse(args)
@@ -151,7 +151,7 @@ func cmdCommit(args []string) {
 }
 
 func cmdLog(args []string) {
-	fs := newFlagSet("log", "usage: pop log [-n <count>]")
+	fs := newFlagSet("log", "usage: sprout log [-n <count>]")
 	limit := fs.Int("n", 15, "number of commits to show")
 	fs.Parse(args)
 
@@ -190,7 +190,7 @@ func cmdDiff(args []string) {
 }
 
 func cmdBranch(args []string) {
-	fs := newFlagSet("branch", "usage: pop branch [name]")
+	fs := newFlagSet("branch", "usage: sprout branch [name]")
 	fs.Parse(args)
 
 	repo := openRepo()
@@ -212,7 +212,7 @@ func cmdBranch(args []string) {
 }
 
 func cmdSwitch(args []string) {
-	fs := newFlagSet("switch", "usage: pop switch [-c] <branch>")
+	fs := newFlagSet("switch", "usage: sprout switch [-c] <branch>")
 	create := fs.Bool("c", false, "create the branch before switching")
 	fs.Parse(args)
 
@@ -234,7 +234,7 @@ func cmdSwitch(args []string) {
 }
 
 func cmdSync(args []string) {
-	fs := newFlagSet("sync", "usage: pop sync")
+	fs := newFlagSet("sync", "usage: sprout sync")
 	fs.Parse(args)
 
 	repo := openRepo()
@@ -271,7 +271,7 @@ func cmdSync(args []string) {
 }
 
 func cmdFetch(args []string) {
-	fs := newFlagSet("fetch", "usage: pop fetch")
+	fs := newFlagSet("fetch", "usage: sprout fetch")
 	fs.Parse(args)
 
 	if err := openRepo().Run("fetch", "--all", "--prune"); err != nil {
@@ -280,7 +280,7 @@ func cmdFetch(args []string) {
 }
 
 func cmdPull(args []string) {
-	fs := newFlagSet("pull", "usage: pop pull")
+	fs := newFlagSet("pull", "usage: sprout pull")
 	fs.Parse(args)
 
 	if err := openRepo().Run("pull", "--ff-only"); err != nil {
@@ -289,7 +289,7 @@ func cmdPull(args []string) {
 }
 
 func cmdPush(args []string) {
-	fs := newFlagSet("push", "usage: pop push")
+	fs := newFlagSet("push", "usage: sprout push")
 	fs.Parse(args)
 
 	repo := openRepo()
@@ -308,7 +308,7 @@ func cmdPush(args []string) {
 }
 
 func cmdClone(args []string) {
-	fs := newFlagSet("clone", "usage: pop clone <url> [directory]")
+	fs := newFlagSet("clone", "usage: sprout clone <url> [directory]")
 	fs.Parse(args)
 
 	if fs.NArg() < 1 {
@@ -321,7 +321,7 @@ func cmdClone(args []string) {
 }
 
 func cmdInit(args []string) {
-	fs := newFlagSet("init", "usage: pop init [directory]")
+	fs := newFlagSet("init", "usage: sprout init [directory]")
 	fs.Parse(args)
 
 	if err := runGit(append([]string{"init"}, fs.Args()...)...); err != nil {
@@ -330,7 +330,7 @@ func cmdInit(args []string) {
 }
 
 func cmdUncommit(args []string) {
-	fs := newFlagSet("uncommit", "usage: pop uncommit")
+	fs := newFlagSet("uncommit", "usage: sprout uncommit")
 	fs.Parse(args)
 
 	if err := openRepo().Run("reset", "--soft", "HEAD~1"); err != nil {
@@ -348,12 +348,12 @@ func runGit(args ...string) error {
 }
 
 func printHelp() {
-	fmt.Print(`pop ` + version + ` — a git client for the terminal
+	fmt.Print(`sprout ` + version + ` — a git client for the terminal
 
 Usage:
-  pop <command> [flags]
+  sprout <command> [flags]
 
-Run pop with no arguments inside a repository to see its status.
+Run sprout with no arguments inside a repository to see its status.
 
 Commands:
   status                 Branch, upstream and working tree changes

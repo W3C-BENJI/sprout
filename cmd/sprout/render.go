@@ -5,8 +5,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/W3C-BENJI/pop/internal/git"
-	"github.com/W3C-BENJI/pop/internal/ui"
+	"github.com/W3C-BENJI/sprout/internal/git"
+	"github.com/W3C-BENJI/sprout/internal/ui"
 )
 
 func renderStatus(status *git.Status) {

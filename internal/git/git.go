@@ -18,7 +18,7 @@ type Repo struct {
 func Open(dir string) (*Repo, error) {
 	out, err := capture(dir, "rev-parse", "--show-toplevel")
 	if err != nil {
-		return nil, errors.New("not a git repository (run `pop init` to create one)")
+		return nil, errors.New("not a git repository (run `sprout init` to create one)")
 	}
 	return &Repo{Dir: strings.TrimSpace(out)}, nil
 }
